@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI 桌宠工坊</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="logo">🐾</span>
+        <div>
+          <h1>AI 桌宠工坊</h1>
+          <p>一句话描述性格，生成你的专属桌面宠物</p>
+        </div>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="panel maker">
+        <h2>设计你的桌宠</h2>
+
+        <label class="field">
+          <span>名字</span>
+          <input id="name" type="text" maxlength="40" placeholder="给它起个名字，比如「阿咪」" />
+        </label>
+
+        <div class="field">
+          <span>物种</span>
+          <div id="species" class="chips"></div>
+        </div>
+
+        <label class="field">
+          <span>性格描述</span>
+          <textarea id="prompt" maxlength="400" rows="3"
+            placeholder="例如：活泼好奇、有点话痨，喜欢粘着主人"></textarea>
+        </label>
+
+        <div class="actions">
+          <button id="preview-btn" class="btn ghost" type="button">预览</button>
+          <button id="save-btn" class="btn primary" type="button">保存到我的桌宠</button>
+        </div>
+        <p id="maker-msg" class="msg"></p>
+      </section>
+
+      <section class="panel preview">
+        <h2>预览</h2>
+        <div id="preview-empty" class="empty">填写左侧信息后点击「预览」查看效果</div>
+        <div id="preview-card" class="pet-card hidden">
+          <div id="pet-avatar" class="avatar"></div>
+          <div class="pet-meta">
+            <h3 id="pet-name"></h3>
+            <p id="pet-personality" class="tag"></p>
+            <p id="pet-greeting" class="greeting"></p>
+            <div id="pet-stats" class="stats"></div>
+            <div id="pet-traits" class="traits"></div>
+            <div id="pet-palette" class="palette"></div>
+            <div id="pet-export" class="export hidden">
+              <a id="dl-svg" class="btn tiny" download>下载 SVG</a>
+              <a id="dl-json" class="btn tiny" download>下载设定 JSON</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <section class="panel gallery-wrap">
+      <h2>我的桌宠 <span id="gallery-count" class="count">0</span></h2>
+      <div id="gallery" class="gallery"></div>
+    </section>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
